@@ -1,5 +1,42 @@
 # Change Log
 
+## v0.2.15 - 2026-12-03
+
+### Added
+
+* Added support for `jiff` 1.0 via the `with-jiff-1` feature.
+* Added `FromSql` and `ToSql` implementations for `time` 0.3's `UtcDateTime`.
+
+### Changed
+
+* Upgraded the minimum `time` 0.3 version to 0.3.38.
+
+## v0.2.14 - 2026-06-12
+
+### Added
+
+* Added `FromSql` implementation for `Cow<str>`.
+
+### Fixed
+
+* Avoid panic decoding out-of-range `time` 0.2 date/timestamp values.
+
+## v0.2.13 - 2026-03-30
+
+### Added
+
+* Added support for `bit-vec` 0.9 via the `with-bit-vec-0_9` feature.
+
+### Changed
+
+* Upgraded to Rust edition 2024, minimum Rust version 1.85.
+
+## v0.2.12 - 2026-01-14
+
+### Added
+
+* Added `ToSql` implementation for `Box<T>` where `T: ToSql`.
+
 ## v0.2.11 - 2025-10-08
 
 ### Changed

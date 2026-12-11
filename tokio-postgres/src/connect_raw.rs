@@ -17,7 +17,7 @@ use std::borrow::Cow;
 use std::collections::{HashMap, VecDeque};
 use std::io;
 use std::pin::Pin;
-use std::task::{ready, Context, Poll};
+use std::task::{Context, Poll, ready};
 use tokio::io::{AsyncRead, AsyncWrite};
 use tokio_util::codec::Framed;
 
@@ -104,10 +104,10 @@ where
         delayed: VecDeque::new(),
     };
 
-    let user = config
-        .user
-        .as_deref()
-        .map_or_else(|| Cow::Owned(whoami::username()), Cow::Borrowed);
+    let user = match config.user.as_deref() {
+        Some(user) => Cow::Borrowed(user),
+        None => Cow::Owned(whoami::username().map_err(|err| Error::io(err.into()))?),
+    };
 
     startup(&mut stream, config, &user).await?;
     authenticate(&mut stream, config, &user).await?;
@@ -207,7 +207,7 @@ where
         | Some(Message::AuthenticationSspi) => {
             return Err(Error::authentication(
                 "unsupported authentication method".into(),
-            ))
+            ));
         }
         Some(Message::ErrorResponse(body)) => return Err(Error::db(body)),
         Some(_) => return Err(Error::unexpected_message()),

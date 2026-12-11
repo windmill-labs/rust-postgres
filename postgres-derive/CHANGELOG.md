@@ -1,5 +1,23 @@
 # Change Log
 
+## v0.4.10 - 2026-12-03
+
+### Changed
+
+* Upgraded `syn` to 3.0.
+
+## v0.4.9 - 2026-06-12
+
+### Fixed
+
+* Error instead of panicking on duplicate composite field names.
+
+## v0.4.8 - 2026-03-30
+
+### Changed
+
+* Upgraded to Rust edition 2024, minimum Rust version 1.85.
+
 ## v0.4.7 - 2025-09-25
 
 ### Added
